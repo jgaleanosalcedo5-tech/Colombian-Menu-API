@@ -5,14 +5,23 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 
+import { Layout } from "./components/layout";
+import Home from "./pages/home";
+import Menu from "./pages/menu";
+import Almuerzo from "./pages/almuerzo";
+import PicoYPlaca from "./pages/pico-y-placa";
+
 function Router() {
   return (
-    <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
-      <Route component={NotFound} />
-    </Switch>
+    <Layout>
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/menu" component={Menu} />
+        <Route path="/corrientazo" component={Almuerzo} />
+        <Route path="/pico-y-placa" component={PicoYPlaca} />
+        <Route component={NotFound} />
+      </Switch>
+    </Layout>
   );
 }
 
